@@ -2,48 +2,18 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="In Ảnh Thẻ Hàng Loạt - SMART STUDIO", 
-    layout="wide", 
-    page_icon="🖨️",
-    initial_sidebar_state="collapsed"
+    page_title="HỆ THỐNG XẾP IN HỒ SƠ CAO CẤP SMART STUDIO (16 NGƯỜI)",
+    layout="wide",
+    page_icon="📸",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-    
-    html, body, [data-testid="stAppViewContainer"] {
-        font-family: 'Inter', sans-serif;
-        background-color: #f8fafc;
-    }
-    
-    .brand-container {
-        text-align: center;
-        padding: 16px 10px;
-        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-        border-radius: 14px;
-        margin-bottom: 20px;
-        box-shadow: 0 8px 20px -4px rgba(59, 130, 246, 0.25);
-    }
-    .main-title {
-        font-size: 1.6rem;
-        color: #ffffff;
-        font-weight: 800;
-        margin: 0;
-        letter-spacing: -0.5px;
-    }
-    .sub-title {
-        font-size: 0.85rem;
-        color: #bfdbfe;
-        margin-top: 4px;
-        font-weight: 400;
-    }
+    [data-testid="stHeader"] {display: none;}
+    [data-testid="stMainBlockContainer"] {padding-top: 1rem;}
+    iframe {width: 100%; border: 0;}
 </style>
-
-<div class="brand-container">
-    <div class="main-title">🖨️ SMART STUDIO - GHÉP IN HỒ SƠ HÀNG LOẠT</div>
-    <div class="sub-title">Hệ thống xếp in ảnh thẻ tự động khổ A4 tối ưu cho 16 học viên / hồ sơ</div>
-</div>
 """, unsafe_allow_html=True)
 
 html_code = """<!DOCTYPE html>
@@ -54,23 +24,23 @@ html_code = """<!DOCTYPE html>
     <style>
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background: #f8fafc; 
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); 
             display: flex; justify-content: center; align-items: flex-start; 
             min-height: auto; margin: 0; padding: 10px 0;
         }
         .container { 
             background: #ffffff; padding: 25px 35px; border-radius: 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06); max-width: 850px; width: 100%; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width: 850px; width: 100%; text-align: center;
             margin-top: 0;
         }
-        h2 { color: #1e3a8a; font-weight: 800; text-transform: uppercase; font-size: 1.15rem; letter-spacing: 0.5px; margin-bottom: 20px; margin-top: 0;}
+        h2 { color: #2c3e50; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; margin-top: 0;}
         .upload-group { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 15px;}
         .person-box { 
             flex: 1; border: 2px dashed #b8c2cc; padding: 12px 10px; border-radius: 14px; 
             background: #fafafa; transition: all 0.3s ease; position: relative; text-align: center;
         }
         .person-box:hover { border-color: #007bff; background: #f0f7ff;}
-        .person-box h4 { margin: 0 0 8px 0; color: #0056b3; font-size: 14px; font-weight: 700;}
+        .person-box h4 { margin: 0 0 8px 0; color: #0056b3; font-size: 15px; font-weight: 700;}
         .name-input {
             width: 85%; padding: 6px 10px; margin: 6px auto; border: 1px solid #ced4da;
             border-radius: 6px; font-size: 13px; outline: none; text-align: center; display: block;
@@ -104,7 +74,7 @@ html_code = """<!DOCTYPE html>
         }
         .btn-group { display: flex; gap: 12px; justify-content: center; margin-top: 25px;}
         .btn { 
-            border-radius: 50px; padding: 12px 20px; font-size: 13px; font-weight: 700; 
+            border-radius: 50px; padding: 14px 20px; font-size: 14px; font-weight: 700; 
             text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; color: white; border: none; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease; flex: 1; 
         }
@@ -127,9 +97,215 @@ html_code = """<!DOCTYPE html>
 </head>
 <body>
     <div class="container">
-        <h2>DANH SÁCH HỒ SƠ IN (TỐI ĐA 16 NGƯỜI)</h2>
+        <h2>HỆ THỐNG XẾP IN HỒ SƠ CAO CẤP SMART STUDIO (16 NGƯỜI)</h2>
         
-        <div id="personsGrid"></div>
+        <!-- Hàng 1: Người 1 & 2 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 1</h4>
+                <input type="text" id="name1" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput1" class="custom-file-upload" id="labelInput1">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput1" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview1" class="preview" alt="Preview 1"><button id="clearBtn1" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_1" value="9" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_1" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 2</h4>
+                <input type="text" id="name2" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput2" class="custom-file-upload" id="labelInput2">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput2" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview2" class="preview" alt="Preview 2"><button id="clearBtn2" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_2" value="9" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_2" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Hàng 2: Người 3 & 4 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 3</h4>
+                <input type="text" id="name3" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput3" class="custom-file-upload" id="labelInput3">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput3" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview3" class="preview" alt="Preview 3"><button id="clearBtn3" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_3" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_3" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 4</h4>
+                <input type="text" id="name4" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput4" class="custom-file-upload" id="labelInput4">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput4" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview4" class="preview" alt="Preview 4"><button id="clearBtn4" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_4" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_4" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 3: Người 5 & 6 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 5</h4>
+                <input type="text" id="name5" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput5" class="custom-file-upload" id="labelInput5">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput5" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview5" class="preview" alt="Preview 5"><button id="clearBtn5" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_5" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_5" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 6</h4>
+                <input type="text" id="name6" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput6" class="custom-file-upload" id="labelInput6">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput6" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview6" class="preview" alt="Preview 6"><button id="clearBtn6" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_6" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_6" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 4: Người 7 & 8 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 7</h4>
+                <input type="text" id="name7" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput7" class="custom-file-upload" id="labelInput7">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput7" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview7" class="preview" alt="Preview 7"><button id="clearBtn7" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_7" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_7" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 8</h4>
+                <input type="text" id="name8" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput8" class="custom-file-upload" id="labelInput8">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput8" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview8" class="preview" alt="Preview 8"><button id="clearBtn8" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_8" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_8" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 5: Người 9 & 10 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 9</h4>
+                <input type="text" id="name9" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput9" class="custom-file-upload" id="labelInput9">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput9" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview9" class="preview" alt="Preview 9"><button id="clearBtn9" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_9" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_9" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 10</h4>
+                <input type="text" id="name10" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput10" class="custom-file-upload" id="labelInput10">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput10" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview10" class="preview" alt="Preview 10"><button id="clearBtn10" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_10" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_10" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 6: Người 11 & 12 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 11</h4>
+                <input type="text" id="name11" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput11" class="custom-file-upload" id="labelInput11">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput11" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview11" class="preview" alt="Preview 11"><button id="clearBtn11" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_11" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_11" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 12</h4>
+                <input type="text" id="name12" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput12" class="custom-file-upload" id="labelInput12">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput12" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview12" class="preview" alt="Preview 12"><button id="clearBtn12" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_12" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_12" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 7: Người 13 & 14 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 13</h4>
+                <input type="text" id="name13" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput13" class="custom-file-upload" id="labelInput13">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput13" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview13" class="preview" alt="Preview 13"><button id="clearBtn13" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_13" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_13" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 14</h4>
+                <input type="text" id="name14" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput14" class="custom-file-upload" id="labelInput14">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput14" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview14" class="preview" alt="Preview 14"><button id="clearBtn14" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_14" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_14" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hàng 8: Người 15 & 16 -->
+        <div class="upload-group">
+            <div class="person-box">
+                <h4>👤 Người thứ 15</h4>
+                <input type="text" id="name15" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput15" class="custom-file-upload" id="labelInput15">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput15" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview15" class="preview" alt="Preview 15"><button id="clearBtn15" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_15" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_15" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+            <div class="person-box">
+                <h4>👤 Người thứ 16</h4>
+                <input type="text" id="name16" class="name-input" placeholder="Nhập tên học viên...">
+                <label for="imgInput16" class="custom-file-upload" id="labelInput16">📁 Chọn Ảnh...</label>
+                <input type="file" id="imgInput16" accept="image/png, image/jpeg, image/jpg">
+                <center><div class="img-wrapper"><img id="preview16" class="preview" alt="Preview 16"><button id="clearBtn16" class="clear-btn">✖</button></div></center>
+                <div class="qty-area">
+                    <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_16" value="0" min="0" max="24"></div>
+                    <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_16" value="0" min="0" max="24"></div>
+                </div>
+            </div>
+        </div>
 
         <div class="btn-group">
             <button id="previewBtn" class="btn">👁️ Xem Trước Bản Xếp</button>
@@ -141,39 +317,7 @@ html_code = """<!DOCTYPE html>
             <div id="pdfIframeContainer"></div>
         </div>
     </div>
-
     <script>
-        const grid = document.getElementById('personsGrid');
-        let htmlRows = '';
-        for (let i = 1; i <= 16; i += 2) {
-            htmlRows += `
-            <div class="upload-group">
-                <div class="person-box">
-                    <h4>👤 Người thứ ${i}</h4>
-                    <input type="text" id="name${i}" class="name-input" placeholder="Nhập tên học viên...">
-                    <label for="imgInput${i}" class="custom-file-upload" id="labelInput${i}">📁 Chọn Ảnh...</label>
-                    <input type="file" id="imgInput${i}" accept="image/png, image/jpeg, image/jpg">
-                    <center><div class="img-wrapper"><img id="preview${i}" class="preview"><button id="clearBtn${i}" class="clear-btn">✖</button></div></center>
-                    <div class="qty-area">
-                        <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_${i}" value="0" min="0" max="24"></div>
-                        <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_${i}" value="0" min="0" max="24"></div>
-                    </div>
-                </div>
-                <div class="person-box">
-                    <h4>👤 Người thứ ${i+1}</h4>
-                    <input type="text" id="name${i+1}" class="name-input" placeholder="Nhập tên học viên...">
-                    <label for="imgInput${i+1}" class="custom-file-upload" id="labelInput${i+1}">📁 Chọn Ảnh...</label>
-                    <input type="file" id="imgInput${i+1}" accept="image/png, image/jpeg, image/jpg">
-                    <center><div class="img-wrapper"><img id="preview${i+1}" class="preview"><button id="clearBtn${i+1}" class="clear-btn">✖</button></div></center>
-                    <div class="qty-area">
-                        <div class="qty-row"><span><span class="badge bg-3x4">3x4</span> SL:</span><input type="number" id="qty3x4_${i+1}" value="0" min="0" max="24"></div>
-                        <div class="qty-row"><span><span class="badge bg-4x6">4x6</span> SL:</span><input type="number" id="qty4x6_${i+1}" value="0" min="0" max="24"></div>
-                    </div>
-                </div>
-            </div>`;
-        }
-        grid.innerHTML = htmlRows;
-
         let dataStore = Array(17).fill(null);
         let typeStore = Array(17).fill('JPEG');
 
@@ -182,15 +326,17 @@ html_code = """<!DOCTYPE html>
                 const file = e.target.files[0];
                 if (file) {
                     typeStore[personNum] = (file.type === 'image/png') ? 'PNG' : 'JPEG';
+
                     const reader = new FileReader();
                     reader.onload = function(event) {
                         dataStore[personNum] = event.target.result;
+
                         const imgElement = document.getElementById(previewId);
                         imgElement.src = event.target.result;
                         imgElement.style.display = 'block';
                         document.getElementById(clearBtnId).style.display = 'flex';
                         document.getElementById(labelId).innerHTML = '🔄 Đổi Ảnh';
-                    };
+                    }
                     reader.readAsDataURL(file);
                 }
             });
@@ -208,13 +354,13 @@ html_code = """<!DOCTYPE html>
             });
         }
 
-        for (let i = 1; i <= 16; i++) {
+        for(let i = 1; i <= 16; i++) {
             handleImageUpload(`imgInput${i}`, `preview${i}`, `clearBtn${i}`, `labelInput${i}`, i);
         }
 
         function getPersonsData() {
             let list = [];
-            for (let i = 1; i <= 16; i++) {
+            for(let i = 1; i <= 16; i++) {
                 let q3x4 = parseInt(document.getElementById(`qty3x4_${i}`).value) || 0;
                 let q4x6 = parseInt(document.getElementById(`qty4x6_${i}`).value) || 0;
                 let pName = document.getElementById(`name${i}`).value.trim();
@@ -282,7 +428,8 @@ html_code = """<!DOCTYPE html>
                     let pTop = (img.y / 297) * 100 + '%';
                     let pWidth = (img.w / 210) * 100 + '%';
                     let pHeight = (img.h / 297) * 100 + '%';
-                    pagesHtml += `<img src="${img.data}" style="position: absolute; left: ${pLeft}; top: ${pTop}; width: ${pWidth}; height: ${pHeight}; object-fit: cover; border: 1px solid #E5E5E5; box-sizing: border-box;">`;
+                    // Giữ nguyên tỷ lệ ảnh gốc, không kéo giãn khuôn mặt trong khung 4x6.
+                    pagesHtml += `<img src="${img.data}" style="position: absolute; left: ${pLeft}; top: ${pTop}; width: ${pWidth}; height: ${pHeight}; object-fit: contain; background: #fff; border: 1px solid #E5E5E5; box-sizing: border-box;">`;
                     if (img.name) {
                         let labelTop = ((img.y + img.h - 3.2) / 297) * 100 + '%';
                         let labelFontSize = (img.w === 30) ? '8px' : '9px';
@@ -297,6 +444,31 @@ html_code = """<!DOCTYPE html>
             document.getElementById('directPrintBtn').style.display = 'inline-block';
         });
 
+        // Vẽ ảnh theo đúng tỷ lệ gốc bên trong khung in.
+        // Với ảnh 4x6 (40x60 mm), ảnh được căn giữa và chừa nền trắng nếu tỷ lệ ảnh gốc khác 2:3.
+        function addImageWithoutDistortion(doc, img) {
+            const props = doc.getImageProperties(img.data);
+            const sourceRatio = props.width / props.height;
+            const frameRatio = img.w / img.h;
+
+            let drawW = img.w;
+            let drawH = img.h;
+
+            if (sourceRatio > frameRatio) {
+                drawW = img.w;
+                drawH = drawW / sourceRatio;
+            } else {
+                drawH = img.h;
+                drawW = drawH * sourceRatio;
+            }
+
+            const drawX = img.x + (img.w - drawW) / 2;
+            const drawY = img.y + (img.h - drawH) / 2;
+            doc.setFillColor(255, 255, 255);
+            doc.rect(img.x, img.y, img.w, img.h, 'F');
+            doc.addImage(img.data, img.type, drawX, drawY, drawW, drawH);
+        }
+
         function generateJsPDFObject() {
             let persons = getPersonsData();
             const { jsPDF } = window.jspdf;
@@ -305,7 +477,11 @@ html_code = """<!DOCTYPE html>
             pages.forEach((page, pageIdx) => {
                 if (pageIdx > 0) doc.addPage();
                 page.forEach(img => {
-                    doc.addImage(img.data, img.type, img.x, img.y, img.w, img.h);
+                    if (img.w === 40 && img.h === 60) {
+                        addImageWithoutDistortion(doc, img);
+                    } else {
+                        doc.addImage(img.data, img.type, img.x, img.y, img.w, img.h);
+                    }
                     doc.setDrawColor(225, 225, 225); doc.setLineWidth(0.08); doc.rect(img.x, img.y, img.w, img.h, 'S');
                     if (img.name) {
                         doc.setFillColor(255, 255, 255); doc.rect(img.x + 0.2, img.y + img.h - 3.0, img.w - 0.4, 2.8, 'F');
@@ -318,19 +494,11 @@ html_code = """<!DOCTYPE html>
             return doc;
         }
 
-        document.getElementById('downloadBtn').addEventListener('click', function() { 
-            generateJsPDFObject().save('SmartStudio_Print_Layout.pdf'); 
-        });
-        
+        document.getElementById('downloadBtn').addEventListener('click', function() { generateJsPDFObject().save('SmartStudio_Print_Layout.pdf'); });
         document.getElementById('directPrintBtn').addEventListener('click', function() {
-            let doc = generateJsPDFObject(); 
-            const blobUrl = doc.output('bloburl'); 
-            const printWindow = window.open(blobUrl, '_blank');
-            if (printWindow) { 
-                printWindow.onload = function() { printWindow.focus(); printWindow.print(); }; 
-            } else { 
-                alert("Vui lòng cho phép Pop-up trên trình duyệt để in trực tiếp!"); 
-            }
+            let doc = generateJsPDFObject(); const blobUrl = doc.output('bloburl'); const printWindow = window.open(blobUrl, '_blank');
+            if (printWindow) { printWindow.onload = function() { printWindow.focus(); printWindow.print(); }; }
+            else { alert("Vui lòng cho phép Pop-up trên trình duyệt để in trực tiếp!"); }
         });
     </script>
 </body>
